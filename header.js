@@ -1,0 +1,1 @@
+(function(){const tb=document.querySelector('.topbar');const f=()=>document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();

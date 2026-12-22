@@ -1,0 +1,25 @@
+/* Service worker: abre offline e sempre tenta pegar a versão mais nova quando há internet. */
+const CACHE='wf-checklist-v1';
+const FILES=[
+ "./",
+ "index.html",
+ "manifest.webmanifest",
+ "style.css",
+ "config.js",
+ "core.js",
+ "header.js",
+ "share.js",
+ "hero.js",
+ "reset.js",
+ "html2canvas.min.js",
+ "jspdf.umd.min.js",
+ "logo.jpg",
+ "icon-192.png",
+ "icon-512.png",
+ "icon-maskable-512.png",
+ "apple-touch-icon.png"
+];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+  e.respondWith(fetch(e.request).then(r=>{if(r&&r.ok&&new URL(e.request.url).origin===location.origin){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});

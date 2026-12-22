@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F2D59">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Checklist IXC">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Checklist de Custos e Rota — IXC | Webfoco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,700;1,800&family=Montserrat:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  
+  <div class="logo"><img src="logo.jpg" alt="Webfoco Telecom"></div>
+  <div class="t"><span class="eyebrow">Webfoco Telecom • Operação Técnica e Frota</span><h1>Checklist de Custos e Rota</h1><p>Lançamento no IXC</p></div>
+  <button class="btn" id="reset">↺</button>
+  <button class="btn" data-share>📤 PDF</button>
+  
+</header>
+
+<main>
+<section class="hero"><div class="clk"><div id="clock">--:--:--</div><div id="date"></div></div>
+<div class="who"><label>Colaborador<input id="opName" placeholder="Nome do técnico" autocomplete="name"></label><label>Nº da OS<input id="opOS" placeholder="Ex.: 12345" inputmode="numeric"></label></div>
+<div class="hint wait" id="hint"></div></section>
+
+  <div class="intro"><strong>Por que isso importa:</strong> o gráfico de margem entre dias e o custo por técnico só ficam corretos se <strong>toda OS</strong> tiver rota (km), equipamento e horas lançados. Campo vazio no IXC = custo zerado = margem falsa. Marque cada item antes de finalizar a OS. <strong>As etapas são liberadas em ordem:</strong> só dá para marcar o próximo item depois de concluir o anterior.</div>
+
+  <details class="flow" id="flow" open><summary>🗺 Fluxograma do sistema — acompanha seu progresso (clique numa etapa para ir até ela)</summary>
+<div id="flowbox"></div></details>
+
+  <div class="progress"><div class="bar"><i id="fill"></i></div><small id="ptxt">0 de 0 itens conferidos</small></div>
+
+  <div id="cards"></div>
+<div class="final" id="final">
+    <h3>✅ Checklist rápido — conferir antes de finalizar cada OS</h3>
+    <div class="grid">
+      <label><input type="checkbox"> Km da rota (ida)</label>
+      <label><input type="checkbox"> Km do deslocamento de volta</label>
+      <label><input type="checkbox"> 1ª OS: saída da base incluída</label>
+      <label><input type="checkbox"> Equipamentos com quantidade e custo</label>
+      <label><input type="checkbox"> HH de cada colaborador</label>
+      <label><input type="checkbox"> Custo/hora do colaborador ok</label>
+      <label><input type="checkbox"> Técnico responsável correto</label>
+      <label><input type="checkbox"> Frota do dia apontada</label>
+    </div>
+    <div class="sign"><div>Técnico</div><div>Supervisor</div><div>Data</div></div>
+  </div>
+  <footer>Webfoco Telecom • Documento operacional • Compartilhe em PDF pelo botão no topo</footer>
+</main>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="header.js"></script>
+<script src="html2canvas.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script src="share.js"></script>
+<script src="hero.js"></script>
+<script src="reset.js"></script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
